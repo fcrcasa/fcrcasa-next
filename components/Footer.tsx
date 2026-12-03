@@ -1,63 +1,173 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Phone, Mail, MapPin, Instagram, Facebook } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
+import { SITE } from "@/lib/site-data";
 
 export default function Footer() {
-    return (
-        <footer className="bg-[#4b4b49] text-white py-20">
-            <div className="container mx-auto px-6">
-                <div className="flex flex-col md:flex-row justify-between items-center text-center gap-12 md:gap-8 max-w-6xl mx-auto">
-
-                    {/* Logo Section */}
-                    <div className="w-full md:w-1/3 flex justify-center">
-                        <div className="relative w-64 h-32">
-                            <Image
-                                src="/images/logo-white.png"
-                                alt="Fontana Costruzioni Ristrutturazioni"
-                                fill
-                                className="object-contain"
-                            />
-                        </div>
-                    </div>
-
-                    {/* Ufficio Section */}
-                    <div className="w-full md:w-1/3 flex flex-col items-center">
-                        <h3 className="font-serif text-3xl mb-4 text-gray-100">Ufficio</h3>
-                        <address className="not-italic text-lg text-gray-200 leading-relaxed font-light">
-                            Via Fontanine 6 - <br />
-                            Brignano Gera D'adda <br />
-                            (BG)
-                        </address>
-                    </div>
-
-                    {/* Contatti Section */}
-                    <div className="w-full md:w-1/3 flex flex-col items-center">
-                        <h3 className="font-serif text-3xl mb-4 text-gray-100">Contatti</h3>
-                        <div className="flex flex-col gap-2 text-lg text-gray-200 font-light">
-                            <a href="mailto:info@fcrcasa.it" className="underline hover:text-white transition-colors">
-                                info@fcrcasa.it
-                            </a>
-                            <a href="tel:+393487242180" className="underline hover:text-white transition-colors">
-                                +39 348 724 2180
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-
-                {/* Legal & Policy Row */}
-                <div className="border-t border-gray-600/50 mt-16 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-400 gap-4 max-w-6xl mx-auto">
-                    <p>© {new Date().getFullYear()} F.C.R. Casa di Fontana Lorenzo — P.IVA 04932980164 — Impresa Edile Bergamo. Tutti i diritti riservati.</p>
-                    <div className="flex gap-6">
-                        <Link href="/privacy-policy" className="hover:text-white transition-colors underline">
-                            Privacy Policy
-                        </Link>
-                        <Link href="/cookie-policy" className="hover:text-white transition-colors underline">
-                            Cookie Policy
-                        </Link>
-                    </div>
-                </div>
+  return (
+    <footer className="bg-stone-900 text-stone-200 pb-24 lg:pb-0 border-t border-stone-800">
+      <div className="container mx-auto py-16 lg:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-stone-800">
+          {/* Brand & NAP Entity */}
+          <div className="lg:col-span-4 space-y-4">
+            <Link href="/" className="inline-flex items-center min-h-[44px]">
+              <span className="font-serif text-3xl tracking-[0.06em] text-white">
+                FCR CASA
+              </span>
+            </Link>
+            <p className="text-sm text-stone-400 leading-relaxed max-w-sm">
+              {SITE.legalName}. Impresa edile fondata nel {SITE.foundingYear} da{" "}
+              {SITE.founder}. Nuove costruzioni, ristrutturazioni chiavi in mano e
+              opere esterne a Bergamo e provincia.
+            </p>
+            <div className="pt-2 space-y-1 text-sm text-stone-300">
+              <p className="flex items-start gap-2.5 py-2">
+                <MapPin size={16} className="text-terracotta shrink-0 mt-0.5" />
+                <span>
+                  {SITE.address.street}, {SITE.address.postalCode}{" "}
+                  {SITE.address.city} ({SITE.address.province})
+                </span>
+              </p>
+              <a
+                href={SITE.phoneHref}
+                className="flex items-center gap-2.5 min-h-[44px] hover:text-white transition-colors font-mono"
+              >
+                <Phone size={16} className="text-terracotta shrink-0" />
+                {SITE.phoneDisplay}
+              </a>
+              <a
+                href={SITE.emailHref}
+                className="flex items-center gap-2.5 min-h-[44px] hover:text-white transition-colors"
+              >
+                <Mail size={16} className="text-terracotta shrink-0" />
+                {SITE.email}
+              </a>
             </div>
-        </footer>
-    );
+          </div>
+
+          {/* Servizi SEO Pillar Links */}
+          <div className="lg:col-span-3">
+            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-stone-400 mb-3">
+              Servizi Edili
+            </h2>
+            <ul className="space-y-0.5 text-sm">
+              <li>
+                <Link
+                  href="/ristrutturazioni-bergamo"
+                  className="inline-flex items-center min-h-[44px] text-stone-300 hover:text-white transition-colors"
+                >
+                  Ristrutturazioni a Bergamo
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/nuove-costruzioni-bergamo"
+                  className="inline-flex items-center min-h-[44px] text-stone-300 hover:text-white transition-colors"
+                >
+                  Nuove costruzioni a Bergamo
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/opere-esterne-bergamo"
+                  className="inline-flex items-center min-h-[44px] text-stone-300 hover:text-white transition-colors"
+                >
+                  Opere esterne e rifacimento tetti
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/i-nostri-lavori"
+                  className="inline-flex items-center min-h-[44px] text-stone-300 hover:text-white transition-colors"
+                >
+                  Portfolio cantieri realizzati
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Azienda & Guide */}
+          <div className="lg:col-span-2">
+            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-stone-400 mb-3">
+              Azienda
+            </h2>
+            <ul className="space-y-0.5 text-sm">
+              <li>
+                <Link
+                  href="/chi-siamo"
+                  className="inline-flex items-center min-h-[44px] text-stone-300 hover:text-white transition-colors"
+                >
+                  Chi siamo
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center min-h-[44px] text-stone-300 hover:text-white transition-colors"
+                >
+                  Guide e costi edilizia
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contatti"
+                  className="inline-flex items-center min-h-[44px] text-stone-300 hover:text-white transition-colors"
+                >
+                  Richiedi sopralluogo
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={SITE.googleBusinessProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 min-h-[44px] text-stone-300 hover:text-white transition-colors"
+                >
+                  Recensioni Google
+                  <ArrowUpRight size={13} />
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Aree Servite */}
+          <div className="lg:col-span-3">
+            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-stone-400 mb-5">
+              Zone Operative
+            </h2>
+            <p className="text-sm text-stone-400 leading-relaxed">
+              Operiamo con sede a Brignano Gera d&apos;Adda in tutta la provincia
+              di Bergamo: Bergamo città, Treviglio, Casirate d&apos;Adda,
+              Caravaggio, Romano di Lombardia, Martinengo, Covo, Trescore
+              Balneario, Dalmine e Seriate.
+            </p>
+            <p className="font-mono text-xs text-stone-500 mt-4">
+              Orari: {SITE.hours}
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom Legal Row */}
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500">
+          <p>
+            © {new Date().getFullYear()} {SITE.legalName} — P.IVA {SITE.taxId} —
+            Tutti i diritti riservati.
+          </p>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/privacy-policy"
+              className="inline-flex items-center min-h-[44px] hover:text-stone-200 transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/cookie-policy"
+              className="inline-flex items-center min-h-[44px] hover:text-stone-200 transition-colors"
+            >
+              Cookie Policy
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 }

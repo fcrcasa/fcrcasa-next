@@ -1,76 +1,73 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import PortfolioGrid from "@/components/PortfolioGrid";
+import { JsonLd, buildBreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "I Nostri Lavori | FCR Casa — Portfolio Ristrutturazioni e Costruzioni Bergamo",
+  title: "I Nostri Lavori | FCR Casa — Portfolio Cantieri Bergamo e Provincia",
   description:
-    "Portfolio FCR Casa: ristrutturazioni complete, nuove costruzioni e rifacimenti tetti a Treviglio, Trescore Balneario, Martinengo, Covo e Casirate d'Adda.",
+    "Cantieri reali firmati FCR Casa: ristrutturazioni complete, nuove costruzioni, rifacimenti tetti e spazi commerciali a Treviglio, Trescore Balneario, Martinengo, Covo e Casirate d'Adda.",
+  alternates: {
+    canonical: "/i-nostri-lavori",
+  },
 };
 
-const projects = [
-    {
-        title: "Ristrutturazione totale di una villa a Treviglio (BG)",
-        image: "/images/villa-treviglio/IMG_3489.jpeg",
-        link: "/i-nostri-lavori/villa-treviglio"
-    },
-    {
-        title: "Costruzione ville a Trescore Balneario (BG)",
-        image: "/images/ville-trescore/IMG_1650.JPG",
-        link: "/i-nostri-lavori/ville-trescore"
-    },
-    {
-        title: "Ristrutturazione tetto a Martinengo (BG)",
-        image: "/images/tetto-martinengo/f9f3169b-8051-4096-a5ac-d3628bc3ba94.jpg",
-        link: "/i-nostri-lavori/tetto-martinengo"
-    },
-    {
-        title: "Ristrutturazione corte a Covo (BG)",
-        image: "/images/corte-covo/IMG_0955.JPG",
-        link: "/i-nostri-lavori/corte-covo"
-    },
-    {
-        title: "Ristrutturazione bagni",
-        image: "/images/ristrutturazione-bagni/IMG_4028.jpeg",
-        link: "/i-nostri-lavori/ristrutturazione-bagni"
-    },
-    {
-        title: "Ristrutturazione totale farmacia Maridati, Casirate D'Adda (BG)",
-        image: "/images/farmacia-maridati/IMG_6209.jpeg",
-        link: "/i-nostri-lavori/farmacia-maridati"
-    }
-];
+export default function NostriLavoriPage() {
+  return (
+    <main className="pt-28 pb-24 min-h-screen bg-stone-100">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "I nostri lavori", path: "/i-nostri-lavori" },
+        ])}
+      />
 
-export default function NostriLavori() {
-    return (
-        <main className="pt-32 pb-20 min-h-screen bg-white">
-            <div className="container mx-auto px-6">
-                <div className="mb-16 max-w-4xl">
-                    <h1 className="font-serif text-5xl text-gray-900 mb-6">I nostri lavori a Bergamo e provincia</h1>
-                    <p className="text-gray-600 text-lg leading-relaxed max-w-3xl">
-                        Scopri le nostre realizzazioni a Bergamo e provincia: ristrutturazioni complete di ville, nuove costruzioni, rifacimenti di tetti e lavori edili a Treviglio, Trescore Balneario, Martinengo, Covo e Casirate d'Adda.
-                        Ogni progetto è un esempio del nostro impegno per la qualità e l'eccellenza.
-                    </p>
-                </div>
+      <div className="container mx-auto">
+        <nav aria-label="Breadcrumb" className="mb-8 font-mono text-xs text-stone-500">
+          <Link href="/" className="hover:text-stone-900">
+            Home
+          </Link>
+          <span className="mx-2">/</span>
+          <span className="text-stone-900">I nostri lavori</span>
+        </nav>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
-                    {projects.map((project, index) => (
-                        <Link key={index} href={project.link} className="group block">
-                            <div className="relative h-64 w-full overflow-hidden rounded-[2rem] mb-6">
-                                <Image
-                                    src={project.image}
-                                    alt={project.title}
-                                    fill
-                                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                />
-                            </div>
-                            <span className="inline-block border-b border-gray-900 pb-1 text-2xl text-gray-900 group-hover:opacity-70 transition-opacity font-serif leading-tight">
-                                {project.title}
-                            </span>
-                        </Link>
-                    ))}
-                </div>
-            </div>
-        </main>
-    );
+        <header className="max-w-3xl mb-14">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-terracotta mb-3">
+            Portfolio Realizzazioni · Provincia di Bergamo
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-stone-900 leading-[1.08] mb-5">
+            I nostri lavori a Bergamo e provincia
+          </h1>
+          <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
+            Esplora le nostre realizzazioni documentate: riqualificazioni
+            strutturali in Classe A4, nuove ville, recuperi di corti storiche,
+            coperture condominiali e ristrutturazioni commerciali a zero giorni di
+            chiusura.
+          </p>
+        </header>
+
+        <PortfolioGrid showFilters={true} />
+
+        <div className="mt-16 bg-stone-200 border border-stone-300 p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h2 className="font-serif text-3xl text-stone-900 mb-2">
+              Hai un immobile simile da ristrutturare o costruire?
+            </h2>
+            <p className="text-stone-600 text-base">
+              Richiedi un sopralluogo tecnico gratuito con Lorenzo Fontana per un
+              preventivo trasparente.
+            </p>
+          </div>
+          <Link
+            href="/contatti"
+            className="inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta-hover text-stone-50 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] min-h-[50px] shrink-0"
+          >
+            Richiedi preventivo gratuito
+            <ArrowRight size={15} />
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
 }

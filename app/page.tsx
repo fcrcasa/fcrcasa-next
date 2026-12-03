@@ -1,245 +1,297 @@
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
-import { ArrowRight, Hammer, Home as HomeIcon, PenTool } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
+import Hero from "@/components/Hero";
+import PortfolioGrid from "@/components/PortfolioGrid";
+import MethodTimeline from "@/components/MethodTimeline";
+import ProjectEstimator from "@/components/ProjectEstimator";
 import GoogleReviews from "@/components/GoogleReviews";
+import FaqAccordion from "@/components/FaqAccordion";
+import { HOME_FAQS, SITE } from "@/lib/site-data";
+import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "FCR Casa | Impresa Edile Bergamo — Costruzioni e Ristrutturazioni",
   description:
-    "Impresa edile a Bergamo e provincia. Costruzioni su misura e ristrutturazioni chiavi in mano con oltre 10 anni di esperienza. Preventivo gratuito.",
+    "Impresa edile a Bergamo e provincia dal 2015. Ristrutturazioni complete chiavi in mano, nuove costruzioni e opere esterne con unico interlocutore. Sopralluogo gratuito.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
+const SERVICES = [
+  {
+    href: "/ristrutturazioni-bergamo",
+    eyebrow: "Chiavi in mano",
+    title: "Ristrutturazioni complete",
+    description:
+      "Riqualificazione integrale di appartamenti, ville, bagni e locali commerciali a Bergamo e provincia: demolizioni, impianti certificati, consolidamento strutturale e finiture.",
+    image: "/images/villa-treviglio/IMG_3489.jpeg",
+    alt: "Ristrutturazione integrale di villa a Treviglio eseguita da FCR Casa",
+  },
+  {
+    href: "/nuove-costruzioni-bergamo",
+    eyebrow: "Residenziale · Classe A",
+    title: "Nuove costruzioni",
+    description:
+      "Ville unifamiliari, bifamiliari e abitazioni su misura ad alta efficienza energetica, seguite dalle fondazioni al collaudo finale in sinergia con il tuo progettista.",
+    image: "/images/ville-trescore/IMG_1650.JPG",
+    alt: "Nuove costruzioni residenziali a Trescore Balneario realizzate da FCR Casa",
+  },
+  {
+    href: "/opere-esterne-bergamo",
+    eyebrow: "Strutture & Esterni",
+    title: "Opere esterne e tetti",
+    description:
+      "Rifacimento strutturale di coperture, pavimentazioni esterne, recinzioni, scavi e predisposizione impianti in ambito residenziale, condominiale e industriale.",
+    image: "/images/tetto-martinengo/f9f3169b-8051-4096-a5ac-d3628bc3ba94.jpg",
+    alt: "Rifacimento copertura e opere esterne a Martinengo realizzate da FCR Casa",
+  },
+];
+
 export default function Home() {
+  const recentPosts = getAllPosts().slice(0, 2);
+
   return (
     <main className="flex min-h-screen flex-col">
+      {/* 1. Architectural Hero + Trust Bar */}
       <Hero />
 
-      {/* Intro/Philosophy Section */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-12 max-w-6xl mx-auto">
-            <div className="md:w-3/5">
-              <p className="font-serif text-3xl md:text-4xl text-gray-900 leading-tight">
-                Costruire è un’arte: lavoriamo con chi sa riconoscere il valore di un progetto ben pensato, eseguito con rigore e attenzione
+      {/* 2. Philosophy & 3 Core Services (Using real FCR Casa project photos) */}
+      <section className="py-20 lg:py-28 bg-stone-100">
+        <div className="container mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-terracotta mb-3">
+                Servizi Edili · Bergamo e Provincia
               </p>
+              <h2 className="font-serif text-4xl sm:text-5xl text-stone-900 leading-[1.1]">
+                Rigore costruttivo, materia autentica e tempi certi in ogni cantiere.
+              </h2>
             </div>
-            <div className="md:w-1/3 flex justify-center md:justify-end">
+            <div className="lg:col-span-5 space-y-4">
+              <p className="text-base text-stone-600 leading-relaxed">
+                Seguiamo ogni fase dell&apos;opera con maestranze selezionate e la
+                direzione diretta di Lorenzo Fontana. Dalla consulenza iniziale
+                alla consegna, sai sempre chi risponde del cantiere.
+              </p>
               <Link
                 href="/chi-siamo"
-                className="inline-block border border-gray-400 text-gray-900 hover:bg-gray-900 hover:text-white px-10 py-3 text-sm font-medium uppercase tracking-[0.2em] transition-all duration-300"
+                className="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-semibold uppercase tracking-[0.14em] text-stone-900 hover:text-terracotta transition-colors"
               >
-                Chi siamo
+                Conosci Lorenzo Fontana e la nostra storia
+                <ArrowUpRight size={15} />
               </Link>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Projects Section */}
-      <section className="py-24 bg-[#F5F5F7]">
-        <div className="container mx-auto px-6">
-          <div className="mb-16 max-w-4xl">
-            <h2 className="font-serif text-5xl text-gray-900 mb-6">I nostri progetti a Bergamo e provincia</h2>
-            <p className="text-gray-600 text-lg leading-relaxed max-w-2xl">
-              Scopri le nostre realizzazioni, dalle nuove costruzioni alle ristrutturazioni complete.
-              Ogni progetto è un esempio del nostro impegno per la qualità e l'eccellenza.
-            </p>
-          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+            {SERVICES.map((service) => (
+              <article
+                key={service.href}
+                className="group bg-white border border-stone-300/90 hover:border-stone-900 transition-all duration-300 hover:-translate-y-0.5 flex flex-col"
+              >
+                <Link href={service.href} className="flex flex-col flex-1">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-200">
+                    <Image
+                      src={service.image}
+                      alt={service.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-700 ease-architectural group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-7 flex flex-col justify-between flex-1 gap-6">
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-terracotta mb-2.5">
+                        {service.eyebrow}
+                      </p>
+                      <h3 className="font-serif text-2xl sm:text-[1.7rem] text-stone-900 leading-snug mb-3 group-hover:text-terracotta transition-colors">
+                        {service.title}
+                      </h3>
+                      <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Project 1 */}
-            <Link href="/i-nostri-lavori/villa-treviglio" className="group block">
-              <div className="relative h-64 w-full overflow-hidden rounded-[2rem] mb-6">
-                <Image
-                  src="/images/img_3489-m6LbkVBN55Ur9lzx.jpg"
-                  alt="Ristrutturazione totale a Treviglio"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  priority
-                  quality={70}
-                />
-              </div>
-              <span className="inline-block border-b border-gray-900 pb-1 text-2xl text-gray-900 group-hover:opacity-70 transition-opacity font-serif">
-                Ristrutturazione totale di una <br /> villa a Treviglio (BG)
-              </span>
-            </Link>
-
-            {/* Project 2 */}
-            <Link href="/i-nostri-lavori/ville-trescore" className="group block">
-              <div className="relative h-64 w-full overflow-hidden rounded-[2rem] mb-6">
-                <Image
-                  src="/images/img_1650-Aq2Jn88M63CpabE5.jpg"
-                  alt="Costruzione ville a Trescore"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-              </div>
-              <span className="inline-block border-b border-gray-900 pb-1 text-2xl text-gray-900 group-hover:opacity-70 transition-opacity font-serif">
-                Costruzione ville a Trescore <br /> Balneario (BG)
-              </span>
-            </Link>
-
-            {/* Project 3 */}
-            <Link href="/i-nostri-lavori/tetto-martinengo" className="group block">
-              <div className="relative h-64 w-full overflow-hidden rounded-[2rem] mb-6">
-                <Image
-                  src="/images/img_0955-mxBXQyPqlDCZGkxP.jpg"
-                  alt="Ristrutturazione tetto a Martinengo"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-              </div>
-              <span className="inline-block border-b border-gray-900 pb-1 text-2xl text-gray-900 group-hover:opacity-70 transition-opacity font-serif">
-                Ristrutturazione tetto a <br /> Martinengo (BG)
-              </span>
-            </Link>
-
-            {/* Project 4 */}
-            <Link href="/i-nostri-lavori/corte-covo" className="group block">
-              <div className="relative h-64 w-full overflow-hidden rounded-[2rem] mb-6">
-                <Image
-                  src="/images/img_3488-YrDJ2ORnynHzMeL9.jpg" // Placeholder for Covo/Fourth project
-                  alt="Ristrutturazione corte a Covo"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-              </div>
-              <span className="inline-block border-b border-gray-900 pb-1 text-2xl text-gray-900 group-hover:opacity-70 transition-opacity font-serif">
-                Ristrutturazione corte a Covo <br /> (BG)
-              </span>
-            </Link>
-
-            {/* Project 5 - Bagni */}
-            <Link href="/i-nostri-lavori/ristrutturazione-bagni" className="group block">
-              <div className="relative h-64 w-full overflow-hidden rounded-[2rem] mb-6">
-                <Image
-                  src="/images/img_1649-mP4M96VP84crqlO7.jpg" // Guessing this is bathroom
-                  alt="Ristrutturazione bagni"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-              </div>
-              <span className="inline-block border-b border-gray-900 pb-1 text-2xl text-gray-900 group-hover:opacity-70 transition-opacity font-serif">
-                Ristrutturazione bagni
-              </span>
-            </Link>
-
-            {/* Project 6 - Farmacia */}
-            <Link href="/i-nostri-lavori/farmacia-maridati" className="group block">
-              <div className="relative h-64 w-full overflow-hidden rounded-[2rem] mb-6">
-                <Image
-                  src="/images/205452f9-6f23-425f-81b8-c878608d620b-AVLa9ORoOPcNLZXn.jpg" // Guessing this is pharmacy
-                  alt="Farmacia Maridati"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-              </div>
-              <span className="inline-block border-b border-gray-900 pb-1 text-2xl text-gray-900 group-hover:opacity-70 transition-opacity font-serif">
-                Ristrutturazione totale farmacia <br /> Maridati, Casirate D'Adda (BG)
-              </span>
-            </Link>
+                    <div className="pt-4 border-t border-stone-200 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-stone-900 group-hover:text-terracotta transition-colors">
+                      <span>Approfondisci il servizio</span>
+                      <ArrowRight
+                        size={15}
+                        className="transition-transform group-hover:translate-x-1"
+                      />
+                    </div>
+                  </div>
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Services Section */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16 max-w-4xl mx-auto">
-            <h2 className="font-serif text-5xl text-gray-900 mb-8">I nostri servizi</h2>
-            <p className="text-gray-600 leading-relaxed text-lg">
-              Siamo specializzati nella costruzione di case su misura e nella ristrutturazione di abitazioni esistenti a Bergamo, Treviglio, Trescore Balneario, Martinengo e in tutta la provincia.
-              Il nostro team segue ogni progetto con attenzione, dal primo sopralluogo fino alla consegna chiavi in mano.
-              Grazie all'esperienza pluriennale e alla collaborazione con professionisti qualificati, garantiamo interventi precisi, duraturi e in linea con le esigenze del cliente.
-              Offriamo consulenze gratuite e soluzioni personalizzate per ogni tipo di intervento edile a Bergamo e provincia.
-            </p>
+      {/* 3. Asymmetric Architectural Portfolio Showcase */}
+      <section id="progetti" className="py-20 lg:py-28 bg-stone-50 border-t border-stone-300">
+        <div className="container mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-terracotta mb-3">
+                Portfolio Selezionato · Cantieri Reali
+              </p>
+              <h2 className="font-serif text-4xl sm:text-5xl text-stone-900 leading-[1.1]">
+                I nostri cantieri a Bergamo e provincia
+              </h2>
+            </div>
+            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-end gap-4">
+              <p className="text-base text-stone-600 leading-relaxed lg:text-right">
+                Ogni progetto racconta un vincolo reale risolto: classi energetiche
+                A4, ristrutturazioni commerciali senza chiusura al pubblico, recuperi
+                strutturali completi.
+              </p>
+              <Link
+                href="/i-nostri-lavori"
+                className="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-semibold uppercase tracking-[0.14em] text-stone-900 hover:text-terracotta transition-colors"
+              >
+                Vedi tutti i 6 cantieri documentati
+                <ArrowUpRight size={15} />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Service 1 */}
-            <div className="group">
-              <div className="relative h-72 w-full overflow-hidden rounded-[2rem] mb-6 shadow-sm">
-                <Image
-                  src="/images/kitchen-5669680_1280-m7Vb5wXb5BtV46nJ.jpg"
-                  alt="Ristrutturazioni complete"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <h3 className="font-serif text-2xl text-gray-900 mb-3">Ristrutturazioni complete</h3>
-              <p className="text-gray-600 leading-relaxed text-base">
-                Rinnoviamo appartamenti, case e locali commerciali a Bergamo e provincia, con soluzioni chiavi in mano e materiali di alta qualità.
+          <PortfolioGrid showFilters={true} />
+        </div>
+      </section>
+
+      {/* 4. Scroll-Linked Method Timeline */}
+      <MethodTimeline />
+
+      {/* 5. Interactive Transparent Project Estimator (Psychological Conversion Centerpiece) */}
+      <ProjectEstimator />
+
+      {/* 6. Verified Google Reviews + GEO-Ready FAQ Authority Hub */}
+      <section className="py-20 lg:py-28 bg-stone-50 border-t border-stone-300">
+        <div className="container mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Left: Verified Client Reviews */}
+            <div className="lg:col-span-6">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-terracotta mb-3">
+                Esperienze Reali · Google Business Profile
               </p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-stone-900 leading-tight mb-8">
+                La fiducia di chi ha già costruito con noi
+              </h2>
+              <GoogleReviews />
             </div>
 
-            {/* Service 2 */}
-            <div className="group">
-              <div className="relative h-72 w-full overflow-hidden rounded-[2rem] mb-6 shadow-sm">
-                <Image
-                  src="/images/scaffolding-1407787_1280-mxBXMZ6QqqHBP7NE.jpg"
-                  alt="Nuove costruzioni"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <h3 className="font-serif text-2xl text-gray-900 mb-3">Nuove costruzioni</h3>
-              <p className="text-gray-600 leading-relaxed text-base">
-                Costruiamo ville, villette e abitazioni su misura, seguendo ogni fase: progettazione, pratiche e realizzazione.
+            {/* Right: Direct Factual FAQs (High-value for humans & AI Search) */}
+            <div className="lg:col-span-6">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-terracotta mb-3">
+                Risposte Chiare · Edilizia a Bergamo
               </p>
-            </div>
-
-            {/* Service 3 */}
-            <div className="group">
-              <div className="relative h-72 w-full overflow-hidden rounded-[2rem] mb-6 shadow-sm">
-                <Image
-                  src="/images/pool-5055009_1280-dOqD8yP6XOSxQOMk.jpg"
-                  alt="Opere esterne"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <h3 className="font-serif text-2xl text-gray-900 mb-3">Opere esterne</h3>
-              <p className="text-gray-600 leading-relaxed text-base">
-                Ci occupiamo di lavori esterni come pavimentazioni, recinzioni, scavi e predisposizione impianti in ambito residenziale e industriale.
-              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-stone-900 leading-tight mb-8">
+                Domande frequenti prima di iniziare
+              </h2>
+              <FaqAccordion items={HOME_FAQS} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Google Reviews Section */}
-      <GoogleReviews />
+      {/* 7. Latest Expert Guides (Blog Internal Linking for SEO Authority) */}
+      {recentPosts.length > 0 && (
+        <section className="py-20 bg-stone-100 border-t border-stone-300">
+          <div className="container mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-terracotta mb-2">
+                  Guide Tecniche · Dal Cantiere
+                </p>
+                <h2 className="font-serif text-3xl sm:text-4xl text-stone-900">
+                  Approfondimenti su costi, tempi e scelte edili
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-semibold uppercase tracking-[0.14em] text-stone-900 hover:text-terracotta transition-colors"
+              >
+                Tutte le guide
+                <ArrowUpRight size={15} />
+              </Link>
+            </div>
 
-      {/* Placeholder for CTA, it was there initially but I will re-add/keep if present or remove "Projects Preview" part that was before */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {recentPosts.map((post) => (
+                <article
+                  key={post.slug}
+                  className="group bg-white border border-stone-300 hover:border-stone-900 transition-colors p-7 lg:p-8 flex flex-col justify-between gap-5"
+                >
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-stone-500 mb-3">
+                      {new Date(post.date).toLocaleDateString("it-IT", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      })}{" "}
+                      · {post.readingTime}
+                    </p>
+                    <h3 className="font-serif text-2xl sm:text-3xl text-stone-900 leading-snug group-hover:text-terracotta transition-colors mb-3">
+                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    </h3>
+                    <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+                      {post.description}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-semibold uppercase tracking-[0.14em] text-stone-900 group-hover:text-terracotta transition-colors"
+                  >
+                    Leggi la guida completa
+                    <ArrowRight size={14} />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
-      {/* Split CTA Section */}
-      <section className="flex flex-col md:flex-row">
-        {/* Left Content */}
-        <div className="w-full md:w-1/2 bg-[#8e8b82] px-8 py-24 md:p-24 flex flex-col items-center justify-center text-center">
-          <h2 className="font-serif text-3xl md:text-5xl text-black mb-8 leading-tight">
-            Ogni grande casa nasce da un’idea. Ogni idea, da una conversazione.
-          </h2>
-          <p className="text-black text-lg mb-12 max-w-md opacity-90">
-            Raccontaci il tuo progetto: siamo pronti ad ascoltarti e a costruirlo insieme.
-          </p>
-          <Link
-            href="/contatti"
-            className="inline-block bg-white text-gray-900 border border-white hover:bg-gray-100 px-10 py-4 text-sm font-bold uppercase tracking-[0.2em] transition-all duration-300"
-          >
-            Contattaci
-          </Link>
-        </div>
-
-        {/* Right Image */}
-        <div className="w-full md:w-1/2 relative min-h-[500px]">
-          <Image
-            src="/images/pexels-lexovertoom-1109541-AE0PZgN7e0u11Pp8.jpg"
-            alt="Progettazione e disegno tecnico"
-            fill
-            className="object-cover"
-          />
+      {/* 8. Closing Conversion Band */}
+      <section className="bg-stone-900 text-stone-50 border-t border-stone-800">
+        <div className="container mx-auto py-20 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-terracotta-muted mb-4">
+                Sopralluogo Gratuito · Provincia di Bergamo
+              </p>
+              <h2 className="font-serif text-4xl sm:text-5xl text-white leading-[1.1] mb-5">
+                Ogni casa solida nasce da un sopralluogo ben fatto.
+              </h2>
+              <p className="text-base sm:text-lg text-stone-300 leading-relaxed max-w-2xl">
+                Raccontaci cosa vuoi costruire o ristrutturare. Fissiamo un incontro
+                in cantiere con Lorenzo Fontana per valutare fattibilità, tempi e
+                costi reali senza impegno.
+              </p>
+            </div>
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-4 lg:items-end">
+              <Link
+                href="/contatti"
+                className="group w-full sm:w-auto lg:w-full max-w-sm inline-flex items-center justify-center gap-2.5 bg-terracotta hover:bg-terracotta-hover active:scale-[0.98] text-stone-50 px-8 py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] transition-all min-h-[54px]"
+              >
+                Richiedi preventivo guidato
+                <ArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+              <a
+                href={SITE.phoneHref}
+                className="w-full sm:w-auto lg:w-full max-w-sm inline-flex items-center justify-center gap-2 border border-stone-600 hover:border-white text-stone-100 px-8 py-4 font-mono text-sm transition-colors min-h-[54px]"
+              >
+                <Phone size={16} className="text-terracotta-muted" />
+                Chiama {SITE.phoneDisplay}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>

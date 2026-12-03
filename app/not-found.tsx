@@ -1,22 +1,28 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export default function NotFound() {
-    return (
-        <main className="min-h-screen bg-white flex items-center justify-center px-6">
-            <div className="text-center max-w-lg">
-                <h1 className="font-serif text-[120px] leading-none mb-4 text-black">404</h1>
-                <h2 className="text-2xl font-serif mb-6 text-black uppercase tracking-widest">Pagina non trovata</h2>
-                <p className="text-gray-600 mb-10 leading-relaxed">
-                    Spiacenti, la pagina che stai cercando non esiste o è stata spostata.
-                    Puoi tornare alla home page per continuare la navigazione.
-                </p>
-                <Link
-                    href="/"
-                    className="inline-block px-10 py-4 bg-black text-white text-sm font-bold tracking-[0.2em] transition-all hover:bg-gray-800"
-                >
-                    TORNA ALLA HOME
-                </Link>
-            </div>
-        </main>
-    );
+  return (
+    <main className="min-h-[80vh] pt-28 pb-20 bg-stone-100 flex items-center justify-center px-6">
+      <div className="text-center max-w-lg">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-terracotta mb-3">
+          Errore 404
+        </p>
+        <h1 className="font-serif text-6xl sm:text-7xl leading-none mb-5 text-stone-900">
+          Pagina non trovata
+        </h1>
+        <p className="text-stone-600 mb-9 leading-relaxed">
+          La pagina che stai cercando non esiste o è stata spostata. Torna alla
+          home oppure consulta i nostri cantieri e servizi a Bergamo.
+        </p>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 px-8 py-4 bg-terracotta hover:bg-terracotta-hover text-stone-50 text-xs font-semibold uppercase tracking-[0.14em] transition-colors min-h-[50px]"
+        >
+          Torna alla Home
+          <ArrowRight size={15} />
+        </Link>
+      </div>
+    </main>
+  );
 }

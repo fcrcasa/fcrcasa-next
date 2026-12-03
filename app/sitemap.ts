@@ -1,47 +1,41 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
+import { PROJECTS } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = "https://fcrcasa.it";
+  const baseUrl = "https://fcrcasa.it";
 
-    // Static pages
-    const staticPages = [
-        "",
-        "/chi-siamo",
-        "/contatti",
-        "/i-nostri-lavori",
-        "/blog",
-        "/privacy-policy",
-        "/cookie-policy",
-    ].map((route) => ({
-        url: `${baseUrl}${route}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: route === "" ? 1 : route === "/contatti" ? 0.9 : route === "/blog" ? 0.8 : 0.8,
-    }));
+  const staticPages: MetadataRoute.Sitemap = [
+    { path: "", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/ristrutturazioni-bergamo", priority: 0.95, changeFrequency: "monthly" },
+    { path: "/nuove-costruzioni-bergamo", priority: 0.95, changeFrequency: "monthly" },
+    { path: "/opere-esterne-bergamo", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/contatti", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/i-nostri-lavori", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/chi-siamo", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/blog", priority: 0.85, changeFrequency: "weekly" },
+    { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/cookie-policy", priority: 0.3, changeFrequency: "yearly" },
+  ].map((item) => ({
+    url: `${baseUrl}${item.path}`,
+    lastModified: new Date(),
+    changeFrequency: item.changeFrequency as MetadataRoute.Sitemap[number]["changeFrequency"],
+    priority: item.priority,
+  }));
 
-    // Dynamic project pages
-    const projects = [
-        "villa-treviglio",
-        "ville-trescore",
-        "tetto-martinengo",
-        "corte-covo",
-        "ristrutturazione-bagni",
-        "farmacia-maridati",
-    ].map((slug) => ({
-        url: `${baseUrl}/i-nostri-lavori/${slug}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
-    }));
+  const projectPages: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
+    url: `${baseUrl}/i-nostri-lavori/${project.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
 
-    // Blog articles
-    const blogPosts = getAllPosts().map((post) => ({
-        url: `${baseUrl}/blog/${post.slug}`,
-        lastModified: new Date(post.date),
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-    }));
+  const blogPosts: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
 
-    return [...staticPages, ...projects, ...blogPosts];
+  return [...staticPages, ...projectPages, ...blogPosts];
 }
